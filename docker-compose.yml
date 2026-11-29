@@ -1,0 +1,20 @@
+services:
+  solar-diagnostic:
+    build: .
+    container_name: solar-diagnostic-app
+    restart: unless-stopped
+    ports:
+      - "3056:3056"
+    environment:
+      - PORT=3056
+      - NOTIFICATION_EMAIL=dancunha@me.com
+    volumes:
+      # Persistência do banco de dados SQLite e dos logs de e-mail no host
+      - ./diagnosticos.db:/app/diagnosticos.db
+      - ./emails_sent.log:/app/emails_sent.log
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:3056/"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 5s

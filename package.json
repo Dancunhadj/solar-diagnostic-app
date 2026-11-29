@@ -1,0 +1,23 @@
+{
+  "name": "solar-diagnostic-app",
+  "version": "1.0.0",
+  "description": "Diagnóstico de Eficiência Operacional & Mapeamento de Agentes de IA para Integradores Solar",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "docker:build": "docker build -t solar-diagnostic-app:latest .",
+    "docker:run": "docker run -d -p 3056:3056 -v $(pwd)/diagnosticos.db:/app/diagnosticos.db --name solar-diagnostic solar-diagnostic-app:latest",
+    "docker:compose": "docker compose up -d"
+  },
+  "keywords": [
+    "solar",
+    "diagnostic",
+    "ai-agents",
+    "dashboard"
+  ],
+  "author": "Dan Cunha",
+  "license": "ISC",
+  "engines": {
+    "node": ">=22.0.0"
+  }
+}

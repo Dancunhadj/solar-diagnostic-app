@@ -1,0 +1,20 @@
+# Dependências
+node_modules/
+
+# Dados locais e logs
+*.db
+*.db-shm
+*.db-wal
+diagnosticos.db
+emails_sent.log
+
+# Ambientes e segredos
+.env
+
+# Arquivos de sistema
+.DS_Store
+Thumbs.db
+
+# Pacotes compactados
+*.tar.gz
+*.zip

@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Painel Administrativo — Diagnósticos de Integradores Solar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body class="admin-body">
+  <!-- Topbar -->
+  <header class="admin-header">
+    <div class="container admin-header-inner">
+      <div class="brand">
+        <div class="brand-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-title">SOLAR<span class="highlight">AI</span> DASHBOARD</span>
+          <span class="brand-sub">Gestão de Diagnósticos & Oportunidades de IA</span>
+        </div>
+      </div>
+
+      <div class="admin-actions">
+        <button type="button" id="btn-test-email" class="btn btn-sm btn-outline" title="Dispara e-mail de teste para dancunha@me.com">
+          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          Testar Notificação de E-mail
+        </button>
+
+        <a href="/api/admin/export" class="btn btn-sm btn-secondary" title="Baixar planilha CSV com todos os dados">
+          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Exportar CSV
+        </a>
+
+        <a href="/" target="_blank" class="btn btn-sm btn-primary">
+          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          Ver Página Pública
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container admin-main">
+    <!-- Banner de Notificação Ativa -->
+    <div class="notification-pill-banner">
+      <div class="pill-dot"></div>
+      <span>Notificações por e-mail ativas para: <strong>dancunha@me.com</strong> (notificação automática a cada conclusão de diagnóstico).</span>
+    </div>
+
+    <!-- Cards de Métricas (KPIs) -->
+    <section class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-header">
+          <span class="kpi-label">Diagnósticos Concluídos</span>
+          <span class="kpi-icon">📋</span>
+        </div>
+        <div class="kpi-value" id="kpi-total-diagnosticos">0</div>
+        <span class="kpi-sub">empresas integradoras mapeadas</span>
+      </div>
+
+      <div class="kpi-card">
+        <div class="kpi-header">
+          <span class="kpi-label">Média de Tempo Desperdiçado</span>
+          <span class="kpi-icon">⏳</span>
+        </div>
+        <div class="kpi-value text-amber" id="kpi-avg-hours">20h+</div>
+        <span class="kpi-sub">por semana em tarefas manuais repetitivas</span>
+      </div>
+
+      <div class="kpi-card">
+        <div class="kpi-header">
+          <span class="kpi-label">Risco Crítico / Alto</span>
+          <span class="kpi-icon">⚠️</span>
+        </div>
+        <div class="kpi-value text-danger" id="kpi-high-risk-pct">0%</div>
+        <span class="kpi-sub">alta dependência de funcionários específicos</span>
+      </div>
+
+      <div class="kpi-card">
+        <div class="kpi-header">
+          <span class="kpi-label">Interesse em IA & Automação</span>
+          <span class="kpi-icon">🤖</span>
+        </div>
+        <div class="kpi-value text-emerald" id="kpi-leads-qualificados">100%</div>
+        <span class="kpi-sub">solicitaram diagnóstico gratuito</span>
+      </div>
+    </section>
+
+    <!-- Barra de Filtros e Busca -->
+    <div class="admin-toolbar">
+      <div class="search-box">
+        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input type="text" id="admin-search-input" placeholder="Buscar por empresa, responsável, WhatsApp ou cidade...">
+      </div>
+
+      <div class="filter-group">
+        <select id="filter-risk" class="admin-select">
+          <option value="">Todos os Níveis de Risco</option>
+          <option value="Crítico / Alto">Risco Crítico / Alto</option>
+          <option value="Moderado">Risco Moderado</option>
+          <option value="Baixo">Risco Baixo</option>
+        </select>
+
+        <button type="button" id="btn-refresh-data" class="btn btn-sm btn-outline" title="Atualizar listagem">
+          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/></svg>
+          Atualizar
+        </button>
+      </div>
+    </div>
+
+    <!-- Tabela Principal de Respostas -->
+    <section class="table-container-card">
+      <div class="table-responsive">
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Data/Hora</th>
+              <th>Empresa & Local</th>
+              <th>Responsável / Cargo</th>
+              <th>Contato</th>
+              <th>Risco Operacional</th>
+              <th>Orçamento Mensal</th>
+              <th>Notificação E-mail</th>
+              <th class="text-right">Ações</th>
+            </tr>
+          </thead>
+          <tbody id="diagnosticos-table-body">
+            <tr>
+              <td colspan="9" class="loading-cell">Carregando diagnósticos recebidos...</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal de Detalhes / Dossiê Completo -->
+  <dialog id="modal-dossier" class="dossier-modal">
+    <div class="modal-content-card">
+      <div class="modal-header">
+        <div class="modal-title-area">
+          <span class="badge badge-accent">Dossiê de Inteligência & Diagnóstico</span>
+          <h2 id="modal-company-title">Nome da Empresa</h2>
+          <span class="modal-date" id="modal-date-badge">Data</span>
+        </div>
+        <button type="button" class="btn-close-modal" id="btn-close-modal" aria-label="Fechar modal">✕</button>
+      </div>
+
+      <div class="modal-body-scrollable">
+        <!-- Contato Rápido & Ações -->
+        <div class="dossier-contact-bar">
+          <div class="contact-pill">
+            <span class="pill-label">Responsável:</span>
+            <strong id="modal-resp-name">-</strong> (<span id="modal-resp-role">-</span>)
+          </div>
+          <div class="contact-pill">
+            <span class="pill-label">WhatsApp:</span>
+            <strong id="modal-resp-whatsapp">-</strong>
+          </div>
+          <div class="contact-pill">
+            <span class="pill-label">E-mail:</span>
+            <strong id="modal-resp-email">-</strong>
+          </div>
+          <div class="contact-pill">
+            <span class="pill-label">Cidade/UF:</span>
+            <strong id="modal-resp-location">-</strong>
+          </div>
+
+          <div class="dossier-direct-actions">
+            <a href="#" id="modal-btn-whatsapp-direct" target="_blank" class="btn btn-sm btn-whatsapp">
+              Conversar no WhatsApp
+            </a>
+            <button type="button" id="modal-btn-print" class="btn btn-sm btn-outline">
+              Imprimir Dossiê
+            </button>
+          </div>
+        </div>
+
+        <!-- Bloco Principal de Inteligência: Problemas Identificados x Soluções com Agentes de IA -->
+        <div class="analysis-section-block">
+          <h3 class="analysis-block-title">
+            <span>🎯</span> Análise dos Problemas Identificados & Soluções com Agentes de IA
+          </h3>
+          <div id="modal-problems-solutions-list" class="problems-solutions-grid">
+            <!-- Preenchido dinamicamente via JS -->
+          </div>
+        </div>
+
+        <!-- Dores Declaradas Abertamente pelo Empresário -->
+        <div class="open-answers-grid">
+          <div class="open-answer-card">
+            <h4>Os 3 problemas que o empresário mais quer eliminar hoje (Q27):</h4>
+            <p id="modal-tres-problemas" class="quote-text">-</p>
+          </div>
+          <div class="open-answer-card">
+            <h4>Atividade mais dependente de trabalho humano hoje (Q28):</h4>
+            <p id="modal-atividade-dependente" class="quote-text">-</p>
+          </div>
+        </div>
+
+        <!-- Métricas Operacionais da Empresa -->
+        <div class="company-stats-grid">
+          <div class="stat-box">
+            <span class="stat-label">Tempo no Mercado:</span>
+            <strong id="modal-tempo-mercado">-</strong>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">Equipe (Colaboradores):</span>
+            <strong id="modal-colaboradores">-</strong>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">Instalações / Mês:</span>
+            <strong id="modal-instalacoes-mes">-</strong>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">Faturamento Mensal:</span>
+            <strong id="modal-faturamento">-</strong>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">Horas Desperdiçadas:</span>
+            <strong id="modal-horas-desperdicadas" class="text-amber">-</strong>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">Disposição de Investimento:</span>
+            <strong id="modal-investimento" class="text-emerald">-</strong>
+          </div>
+        </div>
+
+        <!-- Accordion com Todas as 30 Respostas em Detalhes -->
+        <details class="full-answers-accordion">
+          <summary>Ver todas as 30 respostas do questionário na íntegra</summary>
+          <div id="modal-full-answers-content" class="full-answers-content">
+            <!-- Injetado dinamicamente -->
+          </div>
+        </details>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="admin.js"></script>
+</body>
+</html>
