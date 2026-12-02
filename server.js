@@ -598,6 +598,8 @@ const server = http.createServer(async (req, res) => {
     filePath = path.join(__dirname, 'index.html');
   } else if (pathname === '/admin' || pathname === '/admin.html') {
     filePath = path.join(__dirname, 'admin.html');
+  } else if (pathname === '/relatorio' || pathname === '/relatorio.html') {
+    filePath = path.join(__dirname, 'relatorio.html');
   } else {
     filePath = path.join(__dirname, pathname);
   }

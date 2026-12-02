@@ -17,6 +17,7 @@ COPY package.json ./
 COPY server.js ./
 COPY index.html styles.css app.js ./
 COPY admin.html admin.css admin.js ./
+COPY relatorio.html relatorio.css relatorio.js html2pdf.bundle.min.js ./
 
 # Criar pasta para banco de dados e logs (se necessário)
 RUN mkdir -p /app/data

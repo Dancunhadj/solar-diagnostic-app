@@ -168,6 +168,9 @@ document.addEventListener('DOMContentLoaded', () => {
           </td>
           <td class="text-right">
             <div class="table-actions">
+              <a href="/relatorio?id=${item.id}&auto=pdf" target="_blank" class="btn btn-sm btn-primary" title="Gerar e baixar PDF Executivo automaticamente">
+                📄 PDF
+              </a>
               <button type="button" class="btn btn-sm btn-outline btn-view-dossier" data-id="${item.id}" title="Ver dossiê completo e análise">
                 Ver Dossiê
               </button>
@@ -220,7 +223,8 @@ document.addEventListener('DOMContentLoaded', () => {
     document.getElementById('modal-resp-email').textContent = item.email;
     document.getElementById('modal-resp-location').textContent = item.cidade_estado || 'Não informado';
 
-    // WhatsApp Action
+    // PDF & WhatsApp Actions
+    document.getElementById('modal-btn-pdf-direct').href = `/relatorio?id=${item.id}&auto=pdf`;
     const cleanPhone = (item.whatsapp || '').replace(/\D/g, '');
     const defaultMsg = encodeURIComponent(
       `Olá ${item.responsavel}! Aqui é o Dan Cunha da SolarAI Efficiency. Recebemos o diagnóstico da ${item.empresa} e analisamos os gargalos operacionais que você apontou. Gostaria de apresentar a esteira de Agentes de IA que desenhamos para vocês.`
