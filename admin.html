@@ -11,6 +11,24 @@
   <link rel="stylesheet" href="admin.css">
 </head>
 <body class="admin-body">
+  <!-- Tela de Login Admin -->
+  <div id="admin-login-overlay" style="position:fixed;inset:0;z-index:9999;background:#080c14;display:flex;align-items:center;justify-content:center;padding:1.5rem;">
+    <form id="admin-login-form" style="background:#0f172a;border:1px solid #273449;border-radius:16px;padding:2.25rem;width:100%;max-width:400px;box-shadow:0 25px 50px -12px rgba(0,0,0,0.7);">
+      <div style="text-align:center;margin-bottom:1.5rem;">
+        <span class="brand-title" style="font-size:1.35rem;">SOLAR<span class="highlight">AI</span> ADMIN</span>
+        <p style="color:#94a3b8;font-size:0.9rem;margin-top:0.35rem;">Área restrita. Digite a senha para acessar.</p>
+      </div>
+      <div style="margin-bottom:1rem;">
+        <label for="admin-password-input" style="display:block;font-size:0.85rem;font-weight:600;color:#e2e8f0;margin-bottom:0.4rem;">Senha de Acesso</label>
+        <input type="password" id="admin-password-input" class="form-control" placeholder="Digite a senha..." required autofocus style="width:100%;padding:0.75rem 1rem;background:#090e17;border:1px solid #273449;border-radius:8px;color:#fff;font-size:0.95rem;">
+      </div>
+      <div id="admin-login-error" style="display:none;color:#fda4af;background:rgba(244,63,94,0.12);border-left:3px solid #f43f5e;padding:0.5rem 0.75rem;border-radius:6px;font-size:0.85rem;margin-bottom:1rem;">
+        Senha incorreta. Tente novamente.
+      </div>
+      <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;">Entrar no Painel</button>
+    </form>
+  </div>
+
   <!-- Topbar -->
   <header class="admin-header">
     <div class="container admin-header-inner">
@@ -32,7 +50,7 @@
           Testar Notificação de E-mail
         </button>
 
-        <a href="/api/admin/export" class="btn btn-sm btn-secondary" title="Baixar planilha CSV com todos os dados">
+        <a href="/api/admin/export" id="btn-export-csv" class="btn btn-sm btn-secondary" title="Baixar planilha CSV com todos os dados">
           <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
           Exportar CSV
         </a>

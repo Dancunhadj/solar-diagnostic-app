@@ -19,7 +19,10 @@ document.addEventListener('DOMContentLoaded', async () => {
   }
 
   try {
-    const res = await fetch(`/api/admin/diagnosticos/${id}`);
+    const adminPwd = sessionStorage.getItem('solar_admin_pwd') || '';
+    const res = await fetch(`/api/admin/diagnosticos/${id}`, {
+      headers: { 'x-admin-password': adminPwd }
+    });
     if (!res.ok) throw new Error('Diagnóstico não encontrado');
     const item = await res.json();
 

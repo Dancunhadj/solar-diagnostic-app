@@ -26,7 +26,6 @@ document.addEventListener('DOMContentLoaded', () => {
   
   const resultPanel = document.getElementById('diagnosis-result-panel');
   const btnShareWhatsapp = document.getElementById('btn-share-whatsapp');
-  const btnPrint = document.getElementById('btn-print-diagnosis');
   const btnRestart = document.getElementById('btn-restart-survey');
 
   let currentStep = 1;
@@ -533,14 +532,9 @@ document.addEventListener('DOMContentLoaded', () => {
       `*Agentes de IA Recomendados:*%0A${agentsList}%0A%0A` +
       `Gostaria de agendar a apresentação deste diagnóstico e ver demonstrações práticas das soluções de IA!`;
 
-    // WhatsApp URL (substitua pelo número de atendimento desejado ou abra o seletor)
-    const waUrl = `https://api.whatsapp.com/send?text=${msg}`;
+    // WhatsApp URL com número oficial do especialista
+    const waUrl = `https://api.whatsapp.com/send?phone=5548988046070&text=${msg}`;
     window.open(waUrl, '_blank');
-  });
-
-  // Imprimir / Salvar PDF
-  btnPrint.addEventListener('click', () => {
-    window.print();
   });
 
   // Refazer

@@ -359,12 +359,23 @@ const server = http.createServer(async (req, res) => {
   // CORS Headers
   res.setHeader('Access-Control-Allow-Origin', '*');
   res.setHeader('Access-Control-Allow-Methods', 'GET, POST, DELETE, OPTIONS');
-  res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
+  res.setHeader('Access-Control-Allow-Headers', 'Content-Type, x-admin-password');
 
   if (method === 'OPTIONS') {
     res.writeHead(204);
     res.end();
     return;
+  }
+
+  // Proteção de rotas administrativas
+  if (pathname.startsWith('/api/admin/')) {
+    const reqPwd = req.headers['x-admin-password'] || parsedUrl.searchParams.get('pwd');
+    const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || 'daniteamo';
+    if (reqPwd !== ADMIN_PASSWORD) {
+      res.writeHead(401, { 'Content-Type': 'application/json; charset=utf-8' });
+      res.end(JSON.stringify({ error: 'Não autorizado. Senha incorreta.' }));
+      return;
+    }
   }
 
   // -------------------------------------------------------------

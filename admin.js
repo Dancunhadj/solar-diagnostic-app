@@ -3,7 +3,15 @@
  */
 
 document.addEventListener('DOMContentLoaded', () => {
+  const ADMIN_PWD_KEY = 'solar_admin_pwd';
+  let adminPassword = sessionStorage.getItem(ADMIN_PWD_KEY) || '';
   let allDiagnosticos = [];
+
+  const loginOverlay = document.getElementById('admin-login-overlay');
+  const loginForm = document.getElementById('admin-login-form');
+  const passwordInput = document.getElementById('admin-password-input');
+  const loginError = document.getElementById('admin-login-error');
+  const btnExportCsv = document.getElementById('btn-export-csv');
 
   const tableBody = document.getElementById('diagnosticos-table-body');
   const searchInput = document.getElementById('admin-search-input');
@@ -21,8 +29,36 @@ document.addEventListener('DOMContentLoaded', () => {
   const btnCloseModal = document.getElementById('btn-close-modal');
   const modalPrint = document.getElementById('modal-btn-print');
 
-  // Carregar dados
-  loadDiagnosticos();
+  function getAuthHeaders() {
+    return { 'x-admin-password': adminPassword };
+  }
+
+  function unlockAdmin() {
+    loginOverlay.style.display = 'none';
+    if (btnExportCsv) {
+      btnExportCsv.href = `/api/admin/export?pwd=${encodeURIComponent(adminPassword)}`;
+    }
+    loadDiagnosticos();
+  }
+
+  if (adminPassword === 'daniteamo') {
+    unlockAdmin();
+  }
+
+  loginForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const val = passwordInput.value.trim();
+    if (val === 'daniteamo') {
+      adminPassword = val;
+      sessionStorage.setItem(ADMIN_PWD_KEY, val);
+      loginError.style.display = 'none';
+      unlockAdmin();
+    } else {
+      loginError.style.display = 'block';
+      passwordInput.value = '';
+      passwordInput.focus();
+    }
+  });
 
   btnRefresh.addEventListener('click', loadDiagnosticos);
 
@@ -36,7 +72,7 @@ document.addEventListener('DOMContentLoaded', () => {
     btnTestEmail.innerHTML = `<span>⏳ Enviando teste...</span>`;
 
     try {
-      const res = await fetch('/api/admin/test-email', { method: 'POST' });
+      const res = await fetch('/api/admin/test-email', { method: 'POST', headers: getAuthHeaders() });
       const data = await res.json();
       alert(`Resultado do envio de teste para dancunha@me.com:\n\nStatus: ${data.status}\nDetalhes: ${data.details}`);
     } catch (err) {
@@ -62,7 +98,7 @@ document.addEventListener('DOMContentLoaded', () => {
     tableBody.innerHTML = `<tr><td colspan="9" class="loading-cell">Carregando diagnósticos recebidos...</td></tr>`;
 
     try {
-      const res = await fetch('/api/admin/diagnosticos');
+      const res = await fetch('/api/admin/diagnosticos', { headers: getAuthHeaders() });
       if (!res.ok) throw new Error('Falha ao obter diagnósticos');
       allDiagnosticos = await res.json();
 
@@ -204,7 +240,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   async function deleteDiagnostico(id) {
     try {
-      const res = await fetch(`/api/admin/diagnosticos/${id}`, { method: 'DELETE' });
+      const res = await fetch(`/api/admin/diagnosticos/${id}`, { method: 'DELETE', headers: getAuthHeaders() });
       if (!res.ok) throw new Error('Erro ao excluir');
       await loadDiagnosticos();
     } catch (err) {
