@@ -6,9 +6,8 @@ echo "🚀 Iniciando deploy do SolarAI Efficiency no Docker..."
 echo "Porta: 3056"
 echo "=========================================================="
 
-# Criar arquivos de persistência se não existirem
-touch diagnosticos.db
-touch emails_sent.log
+# Criar pasta de persistência se não existir
+mkdir -p data
 
 # Subir com docker compose
 if command -v docker-compose &> /dev/null; then
@@ -28,8 +27,7 @@ else
     --name solar-diagnostic-app \
     --restart unless-stopped \
     -p 3056:3056 \
-    -v "$(pwd)/diagnosticos.db:/app/diagnosticos.db" \
-    -v "$(pwd)/emails_sent.log:/app/emails_sent.log" \
+    -v "$(pwd)/data:/app/data" \
     solar-diagnostic-app
 fi
 

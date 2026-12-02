@@ -7,6 +7,8 @@ WORKDIR /app
 # Definir variáveis de ambiente padrão
 ENV NODE_ENV=production \
     PORT=3056 \
+    DB_PATH=/app/data/diagnosticos.db \
+    LOG_PATH=/app/data/emails_sent.log \
     NOTIFICATION_EMAIL=dancunha@me.com
 
 # Instalar utilitários básicos (curl para healthcheck)

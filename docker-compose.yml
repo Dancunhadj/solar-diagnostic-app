@@ -10,8 +10,7 @@ services:
       - NOTIFICATION_EMAIL=dancunha@me.com
     volumes:
       # Persistência do banco de dados SQLite e dos logs de e-mail no host
-      - ./diagnosticos.db:/app/diagnosticos.db
-      - ./emails_sent.log:/app/emails_sent.log
+      - ./data:/app/data
     healthcheck:
       test: ["CMD", "curl", "-f", "http://localhost:3056/"]
       interval: 30s

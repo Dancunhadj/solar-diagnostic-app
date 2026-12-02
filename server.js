@@ -10,7 +10,12 @@ const { DatabaseSync } = require('node:sqlite');
 
 const PORT = process.env.PORT || 3056;
 const DB_PATH = process.env.DB_PATH || path.join(__dirname, 'diagnosticos.db');
+const LOG_PATH = process.env.LOG_PATH || path.join(__dirname, 'emails_sent.log');
 const EMAIL_RECIPIENT = process.env.NOTIFICATION_EMAIL || 'dancunha@me.com';
+
+// Garantir que o diretório do banco de dados exista
+fs.mkdirSync(path.dirname(DB_PATH), { recursive: true });
+fs.mkdirSync(path.dirname(LOG_PATH), { recursive: true });
 
 // Inicializar banco de dados SQLite
 const db = new DatabaseSync(DB_PATH);
@@ -312,7 +317,7 @@ http://localhost:${PORT}/admin
 
     // Log para arquivo local
     const logEntry = `[${new Date().toISOString()}] EMAIL TO: ${EMAIL_RECIPIENT} | EMPRESA: ${analysis.empresa}\n${emailBody}\n\n`;
-    fs.appendFileSync(path.join(__dirname, 'emails_sent.log'), logEntry, 'utf8');
+    fs.appendFileSync(LOG_PATH, logEntry, 'utf8');
 
     // Tentar envio via /usr/sbin/sendmail
     try {
